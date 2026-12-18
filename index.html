@@ -449,55 +449,67 @@ footer strong { color: var(--bright); }
 </section>
 
 <script>
-const players = ["Intel415"];
+let lichessPlayers = [];
 
 async function loadRankings() {
   const rows = document.getElementById("rankingRows");
 
   rows.innerHTML = `
-    <tr><td colspan="3">LOADING LIVE RATINGS...</td></tr>
+    <tr><td colspan="3">LOADING ZERO REMORSE MEMBERS...</td></tr>
   `;
 
   try {
-    const results = await Promise.all(
-      players.map(async username => {
-        const response = await fetch(
-          `https://lichess.org/api/user/${username}`
-        );
-
-        if (!response.ok) throw new Error("Player not found");
-
-        const data = await response.json();
-
-        return {
-          username: data.username,
-          rapid: data.perfs?.rapid?.rating ?? 0,
-          blitz: data.perfs?.blitz?.rating ?? 0
-        };
-      })
+    const response = await fetch(
+      "https://lichess.org/api/team/zero-remorse/users?nb=1000",
+      { headers: { "Accept": "application/x-ndjson" } }
     );
 
-    window.lichessPlayers = results;
+    if (!response.ok) {
+      throw new Error("Could not load team members");
+    }
+
+    const text = await response.text();
+
+    lichessPlayers = text
+      .split("\n")
+      .filter(line => line.trim())
+      .map(line => JSON.parse(line))
+      .map(user => ({
+        username: user.username || user.id,
+        rapid: user.perfs?.rapid?.rating ?? null,
+        blitz: user.perfs?.blitz?.rating ?? null
+      }));
+
     showRanking("rapid");
 
   } catch (error) {
     rows.innerHTML = `
-      <tr><td colspan="3">COULD NOT LOAD RATINGS. TRY REFRESHING.</td></tr>
+      <tr><td colspan="3">COULD NOT LOAD TEAM. TRY AGAIN LATER.</td></tr>
     `;
+    console.error(error);
   }
 }
 
 function showRanking(type) {
-  const sorted = [...(window.lichessPlayers || [])]
-    .sort((a, b) => b[type] - a[type]);
+  const sorted = [...lichessPlayers].sort((a, b) => {
+    if (a[type] === null) return 1;
+    if (b[type] === null) return -1;
+    return b[type] - a[type];
+  });
 
   document.getElementById("rankingRows").innerHTML =
     sorted.map((player, index) => `
       <tr>
         <td>#${String(index + 1).padStart(2, "0")}</td>
-        <td>${player.username}</td>
+        <td>
+          <a href="https://lichess.org/@/${encodeURIComponent(player.username)}"
+             target="_blank"
+             style="color:inherit;text-decoration:none">
+            ${player.username}
+          </a>
+        </td>
         <td style="color:#ed2345;font-weight:bold">
-          ${player[type] || "Unrated"}
+          ${player[type] ?? "Unrated"}
         </td>
       </tr>
     `).join("");

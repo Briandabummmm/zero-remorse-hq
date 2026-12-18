@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZERO REMORSE | PORTAL</title>
+
+<style>
+:root {
+  --red: #c8102e;
+  --bright: #ed2345;
+  --bg: #080808;
+  --panel: #111111;
+  --border: #292929;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 22px 8%;
+  background: #0d0d0d;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.logo span {
+  color: var(--bright);
+}
+
+header a {
+  color: #aaa;
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.hero {
+  padding: 85px 8% 65px;
+  background: linear-gradient(120deg, #170309, #080808 70%);
+  border-bottom: 1px solid var(--border);
+}
+
+.hero small {
+  color: var(--bright);
+  letter-spacing: 4px;
+  font-weight: bold;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 7vw, 70px);
+  margin: 18px 0;
+  font-weight: 900;
+}
+
+.hero h1 span {
+  color: var(--bright);
+}
+
+.hero p {
+  color: #999;
+  max-width: 550px;
+  line-height: 1.7;
+}
+
+main {
+  padding: 55px 8%;
+}
+
+.section-title {
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+.section-title span {
+  color: var(--bright);
+}
+
+.subtitle {
+  color: #777;
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+}
+
+.portal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.portal-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 32px;
+  transition: .2s;
+}
+
+.portal-card:hover {
+  border-color: var(--bright);
+  transform: translateY(-4px);
+}
+
+.portal-card .icon {
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+
+.portal-card h3 {
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+.portal-card p {
+  color: #999;
+  line-height: 1.6;
+  font-size: 14px;
+  margin-bottom: 22px;
+}
+
+.portal-card a {
+  display: inline-block;
+  background: var(--red);
+  color: white;
+  padding: 12px 19px;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.portal-card a:hover {
+  background: var(--bright);
+}
+
+footer {
+  padding: 30px 8%;
+  border-top: 1px solid var(--border);
+  color: #666;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+@media(max-width: 650px) {
+  .portal-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">ZERO <span>REMORSE</span></div>
+  <a href="index.html">← BACK TO HQ</a>
+</header>
+
+<div class="hero">
+  <small>OFFICIAL ORGANIZATION ACCESS</small>
+  <h1>THE <span>PORTAL</span></h1>
+  <p>
+    Welcome to the Zero Remorse organization portal.
+    Access player information, leadership, and the
+    people behind the organization.
+  </p>
+</div>
+
+<main>
+
+  <h2 class="section-title">ORGANIZATION <span>ACCESS</span></h2>
+  <p class="subtitle">SELECT YOUR DESTINATION</p>
+
+  <div class="portal-grid">
+
+    <div class="portal-card">
+      <div class="icon">♟</div>
+      <h3>PLAYER PORTAL</h3>
+      <p>
+        Access player profiles, team ratings,
+        rankings, and information about
+        Zero Remorse members.
+      </p>
+      <a href="#players">ENTER PLAYER PORTAL →</a>
+    </div>
+
+    <div class="portal-card">
+      <div class="icon">◆</div>
+      <h3>STAFF ROOM</h3>
+      <p>
+        Meet the leadership team, view
+        organization staff, and learn about
+        the people managing Zero Remorse.
+      </p>
+      <a href="#staff">ENTER STAFF ROOM →</a>
+    </div>
+
+  </div>
+
+  <div id="players" style="padding-top:70px;">
+    <h2 class="section-title">PLAYER <span>PORTAL</span></h2>
+    <p class="subtitle">THE PLAYERS WHO REPRESENT US</p>
+    <div class="portal-card">
+      <h3>PLAYER DIRECTORY</h3>
+      <p>Our official player directory is being developed.</p>
+    </div>
+  </div>
+
+  <div id="staff" style="padding-top:70px;">
+    <h2 class="section-title">STAFF <span>ROOM</span></h2>
+    <p class="subtitle">LEADERSHIP & ORGANIZATION</p>
+    <div class="portal-card">
+      <h3>ORGANIZATION LEADERSHIP</h3>
+      <p>Our official staff directory is being developed.</p>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  ZERO REMORSE © 2026 | OFFICIAL ORGANIZATION PORTAL
+</footer>
+
+</body>
+</html>

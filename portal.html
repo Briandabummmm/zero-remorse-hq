@@ -289,10 +289,14 @@ const players = textData.trim().split("\n").map(line => JSON.parse(line));
       const card = document.createElement("div");
       card.className = "portal-card player-card";
 
-      if (isIntel) {
-        card.style.backgroundImage =
-          "linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,.85)), url('intel415-bg.png')";
-      }
+   if (isIntel) {
+  card.style.backgroundImage =
+    "linear-gradient(rgba(0,0,0,.25), rgba(0,0,0,.65)), url('./intel415-bg.png')";
+  card.style.backgroundSize = "cover";
+  card.style.backgroundPosition = "center";
+  card.style.border = "1px solid #ff2020";
+  card.style.boxShadow = "0 0 25px rgba(255,0,0,.5)";
+}
 
       card.innerHTML = `
         <h3>${username}</h3>

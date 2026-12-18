@@ -272,7 +272,7 @@ async function loadRoster() {
 
   try {
     const response = await fetch(
-      `https://lichess.org/api/team/${teamId}/users`
+     `https://lichess.org/api/team/${teamId}/users?full=true`
     );
 
     if (!response.ok) throw new Error("Could not load roster");

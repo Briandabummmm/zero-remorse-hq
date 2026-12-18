@@ -448,6 +448,7 @@ footer strong { color: var(--bright); }
   </p>
 </section>
 
+
 <script>
 let lichessPlayers = [];
 
@@ -455,38 +456,62 @@ async function loadRankings() {
   const rows = document.getElementById("rankingRows");
 
   rows.innerHTML = `
-    <tr><td colspan="3">LOADING ZERO REMORSE MEMBERS...</td></tr>
+    <tr><td colspan="3">LOADING PLAYER PROFILES...</td></tr>
   `;
 
   try {
     const response = await fetch(
-      "https://lichess.org/api/team/zero-remorse/users?full=true",
-      { headers: { "Accept": "application/x-ndjson" } }
+      "https://lichess.org/api/team/zero-remorse/users"
     );
 
-    if (!response.ok) {
-      throw new Error("Could not load team members");
-    }
+    if (!response.ok) throw new Error("Team loading failed");
 
     const text = await response.text();
 
-    lichessPlayers = text
+    const members = text
       .split("\n")
       .filter(line => line.trim())
-      .map(line => JSON.parse(line))
-      .map(user => ({
-        username: user.username || user.id,
-        rapid: user.perfs?.rapid?.rating ?? null,
-        blitz: user.perfs?.blitz?.rating ?? null
-      }));
+      .map(line => JSON.parse(line));
+
+    lichessPlayers = [];
+
+    for (let i = 0; i < members.length; i++) {
+      const username = members[i].username || members[i].id;
+
+      try {
+        const profileResponse = await fetch(
+          `https://lichess.org/api/user/${encodeURIComponent(username)}`
+        );
+
+        if (!profileResponse.ok) throw new Error("Profile unavailable");
+
+        const profile = await profileResponse.json();
+
+        lichessPlayers.push({
+          username: profile.username,
+          rapid: profile.perfs?.rapid?.rating ?? null,
+          blitz: profile.perfs?.blitz?.rating ?? null
+        });
+
+      } catch (error) {
+        lichessPlayers.push({
+          username,
+          rapid: null,
+          blitz: null
+        });
+      }
+
+      if (i < members.length - 1) {
+        await new Promise(resolve => setTimeout(resolve, 1000));
+      }
+    }
 
     showRanking("rapid");
 
   } catch (error) {
     rows.innerHTML = `
-      <tr><td colspan="3">COULD NOT LOAD TEAM. TRY AGAIN LATER.</td></tr>
+      <tr><td colspan="3">COULD NOT LOAD TEAM. TRY AGAIN.</td></tr>
     `;
-    console.error(error);
   }
 }
 
@@ -522,6 +547,8 @@ function showRanking(type) {
 }
 
 loadRankings();
+</script>
+
 </script>
 <section class="content" id="battles">
   <div class="section-heading">

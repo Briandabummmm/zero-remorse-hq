@@ -118,7 +118,27 @@ main {
   border-color: var(--bright);
   transform: translateY(-4px);
 }
+/* PLAYER CARD ANIMATION */
+.player-card {
+  position: relative;
+  overflow: hidden;
+  background-size: 115% auto;
+  background-position: center;
+  animation: cardDrift 12s ease-in-out infinite alternate;
+  border: 1px solid #7a1010;
+  box-shadow: 0 0 18px rgba(255, 0, 0, 0.18);
+}
 
+@keyframes cardDrift {
+  from {
+    background-position: 45% center;
+    background-size: 110% auto;
+  }
+  to {
+    background-position: 55% center;
+    background-size: 120% auto;
+  }
+}
 .portal-card .icon {
   font-size: 32px;
   margin-bottom: 20px;
@@ -244,6 +264,65 @@ footer {
 <footer>
   ZERO REMORSE © 2026 | OFFICIAL ORGANIZATION PORTAL
 </footer>
+<script>
+const teamId = "zero-remorse";
 
+async function loadRoster() {
+  const roster = document.getElementById("playerRoster");
+
+  try {
+    const response = await fetch(
+      `https://lichess.org/api/team/${teamId}/users`
+    );
+
+    if (!response.ok) throw new Error("Could not load roster");
+
+    const players = await response.json();
+
+    roster.innerHTML = "";
+
+    players.forEach((player, index) => {
+      const username = player.username;
+      const isIntel = username.toLowerCase() === "intel415";
+
+      const card = document.createElement("div");
+      card.className = "portal-card player-card";
+
+      if (isIntel) {
+        card.style.backgroundImage =
+          "linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,.85)), url('intel415-bg.png')";
+      }
+
+      card.innerHTML = `
+        <h3>${username}</h3>
+        <p>${isIntel ? "FEATURED PLAYER" : "ZERO REMORSE MEMBER"}</p>
+
+        <div class="player-ratings">
+          <span>RAPID: ${player.perfs?.rapid?.rating ?? "—"}</span>
+          <span>BLITZ: ${player.perfs?.blitz?.rating ?? "—"}</span>
+        </div>
+
+        <div class="contributions">
+          <strong>CONTRIBUTIONS</strong>
+          <p>ZERO REMORSE MEMBER</p>
+        </div>
+
+        <a href="https://lichess.org/@/${encodeURIComponent(username)}"
+           target="_blank" rel="noopener">
+          VIEW PROFILE →
+        </a>
+      `;
+
+      roster.appendChild(card);
+    });
+
+  } catch (error) {
+    roster.innerHTML =
+      '<div class="portal-card">Could not load the roster. Please try again later.</div>';
+  }
+}
+
+loadRoster();
+</script>
 </body>
 </html>

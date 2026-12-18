@@ -277,7 +277,8 @@ async function loadRoster() {
 
     if (!response.ok) throw new Error("Could not load roster");
 
-    const players = await response.json();
+   const textData = await response.text();
+const players = textData.trim().split("\n").map(line => JSON.parse(line));
 
     roster.innerHTML = "";
 

@@ -449,30 +449,67 @@ footer strong { color: var(--bright); }
 </section>
 
 <script>
-const players = [
-  { username: "Intel415", rapid: 1811, blitz: 1603 }
-];
+const players = ["Intel415"];
+
+async function loadRankings() {
+  const rows = document.getElementById("rankingRows");
+
+  rows.innerHTML = `
+    <tr><td colspan="3">LOADING LIVE RATINGS...</td></tr>
+  `;
+
+  try {
+    const results = await Promise.all(
+      players.map(async username => {
+        const response = await fetch(
+          `https://lichess.org/api/user/${username}`
+        );
+
+        if (!response.ok) throw new Error("Player not found");
+
+        const data = await response.json();
+
+        return {
+          username: data.username,
+          rapid: data.perfs?.rapid?.rating ?? 0,
+          blitz: data.perfs?.blitz?.rating ?? 0
+        };
+      })
+    );
+
+    window.lichessPlayers = results;
+    showRanking("rapid");
+
+  } catch (error) {
+    rows.innerHTML = `
+      <tr><td colspan="3">COULD NOT LOAD RATINGS. TRY REFRESHING.</td></tr>
+    `;
+  }
+}
 
 function showRanking(type) {
-  const sorted = [...players].sort((a,b) => b[type] - a[type]);
+  const sorted = [...(window.lichessPlayers || [])]
+    .sort((a, b) => b[type] - a[type]);
 
   document.getElementById("rankingRows").innerHTML =
-    sorted.map((player,index) => `
+    sorted.map((player, index) => `
       <tr>
-        <td>#${String(index+1).padStart(2,"0")}</td>
+        <td>#${String(index + 1).padStart(2, "0")}</td>
         <td>${player.username}</td>
-        <td style="color:#ed2345;font-weight:bold">${player[type]}</td>
+        <td style="color:#ed2345;font-weight:bold">
+          ${player[type] || "Unrated"}
+        </td>
       </tr>
     `).join("");
 
-  ["rapid","blitz"].forEach(tab => {
-    const button = document.getElementById(tab+"Tab");
+  ["rapid", "blitz"].forEach(tab => {
+    const button = document.getElementById(tab + "Tab");
     button.style.background = type === tab ? "#c8102e" : "#222";
     button.style.color = type === tab ? "white" : "#aaa";
   });
 }
 
-showRanking("rapid");
+loadRankings();
 </script>
 <section class="content" id="battles">
   <div class="section-heading">

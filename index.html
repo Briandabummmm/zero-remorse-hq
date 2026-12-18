@@ -421,41 +421,59 @@ footer strong { color: var(--bright); }
 
 <section class="content" id="rankings">
   <div class="section-heading">
-    <h2>TEAM RANKINGS</h2>
+    <h2>PLAYER RANKINGS</h2>
     <span>03 / LEADERBOARD</span>
   </div>
 
-  <table>
-    <thead>
-      <tr>
-        <th>RANK</th>
-        <th>PLAYER</th>
-        <th>STATUS</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>#01</td>
-        <td>Intel415</td>
-        <td>FEATURED</td>
-      </tr>
-      <tr>
-        <td>#02</td>
-        <td>Coming Soon</td>
-        <td>—</td>
-      </tr>
-      <tr>
-        <td>#03</td>
-        <td>Coming Soon</td>
-        <td>—</td>
-      </tr>
-    </tbody>
-  </table>
+  <div style="display:flex;gap:12px;margin-bottom:20px">
+    <button id="rapidTab" onclick="showRanking('rapid')">RAPID</button>
+    <button id="blitzTab" onclick="showRanking('blitz')">BLITZ</button>
+  </div>
+
+  <div class="panel" style="padding:0;overflow:hidden">
+    <table>
+      <thead>
+        <tr>
+          <th>RANK</th>
+          <th>PLAYER</th>
+          <th>RATING</th>
+        </tr>
+      </thead>
+      <tbody id="rankingRows"></tbody>
+    </table>
+  </div>
+
   <p style="color:#777;font-size:11px;margin-top:12px">
-    Initial showcase rankings. Official player rankings will be added later.
+    Official Zero Remorse player rankings.
   </p>
 </section>
 
+<script>
+const players = [
+  { username: "Intel415", rapid: 1811, blitz: 1603 }
+];
+
+function showRanking(type) {
+  const sorted = [...players].sort((a,b) => b[type] - a[type]);
+
+  document.getElementById("rankingRows").innerHTML =
+    sorted.map((player,index) => `
+      <tr>
+        <td>#${String(index+1).padStart(2,"0")}</td>
+        <td>${player.username}</td>
+        <td style="color:#ed2345;font-weight:bold">${player[type]}</td>
+      </tr>
+    `).join("");
+
+  ["rapid","blitz"].forEach(tab => {
+    const button = document.getElementById(tab+"Tab");
+    button.style.background = type === tab ? "#c8102e" : "#222";
+    button.style.color = type === tab ? "white" : "#aaa";
+  });
+}
+
+showRanking("rapid");
+</script>
 <section class="content" id="battles">
   <div class="section-heading">
     <h2>BATTLE CENTER</h2>

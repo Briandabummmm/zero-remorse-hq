@@ -2,130 +2,323 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ZERO REMORSE HQ</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZERO REMORSE | Official HQ</title>
 
-    body {
-      background: #090b10;
-      color: white;
-      font-family: Arial, sans-serif;
-    }
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 22px 8%;
-      background: #10131c;
-      border-bottom: 1px solid #292d3a;
-    }
+html { scroll-behavior: smooth; }
 
-    .logo {
-      font-size: 24px;
-      font-weight: 900;
-      letter-spacing: 2px;
-    }
+body {
+  background: #090909;
+  color: #f5f5f5;
+  font-family: Arial, sans-serif;
+}
 
-    .logo span {
-      color: #e63946;
-    }
+:root {
+  --red: #c8102e;
+  --bright: #ed2345;
+  --panel: #151515;
+  --border: #292929;
+  --muted: #999;
+}
 
-    nav a {
-      color: #bbb;
-      text-decoration: none;
-      margin-left: 22px;
-      font-size: 14px;
-    }
+a { text-decoration: none; color: inherit; }
 
-    nav a:hover {
-      color: #e63946;
-    }
+header {
+  height: 76px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #101010;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
 
-    .hero {
-      text-align: center;
-      padding: 100px 20px;
-      background: linear-gradient(135deg, #171b29, #090b10);
-    }
+.logo {
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
 
-    .tag {
-      color: #e63946;
-      letter-spacing: 4px;
-      font-size: 12px;
-      font-weight: bold;
-    }
+.logo span { color: var(--red); }
 
-    h1 {
-      font-size: clamp(42px, 8vw, 75px);
-      margin: 20px 0;
-      font-weight: 900;
-    }
+nav {
+  display: flex;
+  gap: 28px;
+}
 
-    h1 span {
-      color: #e63946;
-    }
+nav a {
+  font-size: 13px;
+  color: #aaa;
+  font-weight: bold;
+  transition: .2s;
+}
 
-    .hero p {
-      color: #aaa;
-      font-size: 17px;
-      margin-bottom: 30px;
-    }
+nav a:hover { color: var(--bright); }
 
-    .btn {
-      display: inline-block;
-      background: #e63946;
-      color: white;
-      padding: 14px 28px;
-      text-decoration: none;
-      border-radius: 5px;
-      font-weight: bold;
-    }
+.hero {
+  min-height: 490px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 20px;
+  background:
+    radial-gradient(ellipse at center, #391019 0%, #170b0e 40%, #090909 78%);
+  border-bottom: 1px solid #32121a;
+}
 
-    .section {
-      padding: 55px 8%;
-    }
+.hero-content { max-width: 850px; }
 
-    .section h2 {
-      font-size: 27px;
-      margin-bottom: 25px;
-    }
+.eyebrow {
+  color: var(--bright);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 5px;
+}
 
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 18px;
-    }
+.hero h1 {
+  font-size: clamp(48px, 9vw, 94px);
+  font-weight: 1000;
+  letter-spacing: 4px;
+  margin: 22px 0;
+}
 
-    .card {
-      background: #141925;
-      border: 1px solid #292d3a;
-      padding: 25px;
-      border-radius: 10px;
-    }
+.hero h1 span { color: var(--bright); }
 
-    .card h3 {
-      color: #e63946;
-      margin-bottom: 12px;
-    }
+.hero p {
+  color: #aaa;
+  font-size: 17px;
+  letter-spacing: 1px;
+  margin-bottom: 35px;
+}
 
-    .card p {
-      color: #aaa;
-      line-height: 1.6;
-    }
+.button {
+  display: inline-block;
+  background: var(--red);
+  color: white;
+  padding: 15px 28px;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 13px;
+  letter-spacing: 1px;
+  transition: .2s;
+}
 
-    footer {
-      text-align: center;
-      padding: 30px;
-      color: #666;
-      border-top: 1px solid #292d3a;
-    }
-  </style>
+.button:hover {
+  background: var(--bright);
+  transform: translateY(-2px);
+}
+
+.button.secondary {
+  background: transparent;
+  border: 1px solid #555;
+  margin-left: 10px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: #101010;
+  border-bottom: 1px solid var(--border);
+}
+
+.stat {
+  text-align: center;
+  padding: 27px 10px;
+  border-right: 1px solid var(--border);
+}
+
+.stat strong {
+  display: block;
+  color: var(--bright);
+  font-size: 27px;
+  margin-bottom: 7px;
+}
+
+.stat small {
+  color: #888;
+  letter-spacing: 2px;
+  font-size: 10px;
+}
+
+section.content {
+  padding: 65px 8%;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 27px;
+}
+
+.section-heading h2 {
+  font-size: 24px;
+  letter-spacing: 1px;
+}
+
+.section-heading::before {
+  content: "";
+  width: 5px;
+  height: 28px;
+  background: var(--red);
+}
+
+.section-heading span {
+  color: var(--red);
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-left: auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 25px;
+  transition: .2s;
+}
+
+.panel:hover {
+  border-color: var(--red);
+  transform: translateY(-3px);
+}
+
+.panel h3 {
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.panel p {
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 13px;
+}
+
+.icon {
+  color: var(--bright);
+  font-size: 26px;
+  margin-bottom: 17px;
+}
+
+.featured {
+  background: linear-gradient(110deg, #241015, #151515);
+  border: 1px solid #58202c;
+  border-radius: 8px;
+  padding: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.featured h3 {
+  font-size: 25px;
+  margin: 10px 0;
+}
+
+.featured p {
+  color: #aaa;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.player-tag {
+  color: var(--bright);
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+.ratings {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.rating {
+  background: #111;
+  border: 1px solid #393939;
+  padding: 14px 19px;
+  border-radius: 5px;
+  text-align: center;
+}
+
+.rating strong {
+  display: block;
+  color: var(--bright);
+  font-size: 21px;
+}
+
+.rating small {
+  color: #888;
+  font-size: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border-radius: 7px;
+  overflow: hidden;
+}
+
+th, td {
+  padding: 17px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+th {
+  color: var(--bright);
+  background: #1c1114;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+td { color: #ccc; }
+
+footer {
+  background: #101010;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  padding: 35px 15px;
+  color: #777;
+  font-size: 12px;
+  line-height: 2;
+}
+
+footer strong { color: var(--bright); }
+
+@media(max-width: 650px) {
+  header { padding: 0 5%; }
+  .logo { font-size: 17px; }
+  nav { gap: 11px; }
+  nav a { font-size: 10px; }
+  section.content { padding: 45px 5%; }
+  .hero { min-height: 400px; }
+  th, td { padding: 12px 8px; font-size: 11px; }
+}
+</style>
 </head>
 
 <body>
@@ -133,62 +326,167 @@
 <header>
   <div class="logo">ZERO <span>REMORSE</span></div>
   <nav>
-    <a href="#home">Home</a>
-    <a href="#team">Our Team</a>
-    <a href="#battles">Battles</a>
-    <a href="#news">News</a>
+    <a href="#home">HOME</a>
+    <a href="#team">TEAM</a>
+    <a href="#rankings">RANKINGS</a>
+    <a href="#battles">BATTLES</a>
+    <a href="#news">NEWS</a>
   </nav>
 </header>
 
-<section class="hero" id="home">
-  <div class="tag">OFFICIAL TEAM HEADQUARTERS</div>
-  <h1>ZERO <span>REMORSE</span></h1>
-  <p>One Team. One Mission. Zero Remorse.</p>
-  <a class="btn" href="https://lichess.org/team/zero-remorse">
-    JOIN THE TEAM
-  </a>
-</section>
+<div class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow">OFFICIAL CHESS ORGANIZATION</div>
+    <h1>ZERO <span>REMORSE</span></h1>
+    <p>ONE TEAM. ONE MISSION. ZERO REMORSE.</p>
+    <a class="button" href="https://lichess.org/team/zero-remorse">JOIN OUR TEAM</a>
+    <a class="button secondary" href="#team">EXPLORE HQ</a>
+  </div>
+</div>
 
-<section class="section" id="team">
-  <h2>THE HEADQUARTERS</h2>
-  <div class="cards">
-    <div class="card">
+<div class="stats">
+  <div class="stat">
+    <strong>∞</strong>
+    <small>AMBITION</small>
+  </div>
+  <div class="stat">
+    <strong>1</strong>
+    <small>TEAM</small>
+  </div>
+  <div class="stat">
+    <strong>100%</strong>
+    <small>DEDICATION</small>
+  </div>
+</div>
+
+<section class="content" id="team">
+  <div class="section-heading">
+    <h2>THE ORGANIZATION</h2>
+    <span>01 / HEADQUARTERS</span>
+  </div>
+
+  <div class="grid">
+    <div class="panel">
+      <div class="icon">♟</div>
       <h3>OUR PLAYERS</h3>
-      <p>Meet the players representing Zero Remorse.</p>
+      <p>Meet the members representing Zero Remorse on the chessboard.</p>
     </div>
-    <div class="card">
+
+    <div class="panel">
+      <div class="icon">🏆</div>
       <h3>LEADERBOARD</h3>
-      <p>Discover the strongest players in our team.</p>
+      <p>Discover our strongest competitors and rising players.</p>
     </div>
-    <div class="card">
-      <h3>TEAM BATTLES</h3>
-      <p>Follow our competitive journey.</p>
+
+    <div class="panel">
+      <div class="icon">⚔</div>
+      <h3>COMPETITION</h3>
+      <p>Our team is built to compete, improve and take on challenges.</p>
     </div>
-    <div class="card">
-      <h3>ANNOUNCEMENTS</h3>
-      <p>Stay updated with official team news.</p>
+
+    <div class="panel">
+      <div class="icon">◆</div>
+      <h3>OUR MISSION</h3>
+      <p>Build a strong community of dedicated chess players.</p>
     </div>
   </div>
 </section>
 
-<section class="section" id="battles">
-  <h2>THE COMPETITION</h2>
-  <div class="card">
-    <h3>READY FOR BATTLE?</h3>
-    <p>Zero Remorse is always preparing for the next challenge.</p>
+<section class="content">
+  <div class="section-heading">
+    <h2>FEATURED PLAYER</h2>
+    <span>02 / SPOTLIGHT</span>
+  </div>
+
+  <div class="featured">
+    <div>
+      <div class="player-tag">TEAM SPOTLIGHT</div>
+      <h3>Intel415</h3>
+      <p>Representing Zero Remorse.<br>
+      A featured competitor of the organization.</p>
+    </div>
+
+    <div class="ratings">
+      <div class="rating">
+        <strong>1603</strong>
+        <small>BLITZ</small>
+      </div>
+      <div class="rating">
+        <strong>1811</strong>
+        <small>RAPID</small>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="section" id="news">
-  <h2>LATEST NEWS</h2>
-  <div class="card">
-    <h3>WELCOME TO ZERO REMORSE HQ</h3>
-    <p>The official headquarters is now under construction.</p>
+<section class="content" id="rankings">
+  <div class="section-heading">
+    <h2>TEAM RANKINGS</h2>
+    <span>03 / LEADERBOARD</span>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>RANK</th>
+        <th>PLAYER</th>
+        <th>STATUS</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>#01</td>
+        <td>Intel415</td>
+        <td>FEATURED</td>
+      </tr>
+      <tr>
+        <td>#02</td>
+        <td>Coming Soon</td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <td>#03</td>
+        <td>Coming Soon</td>
+        <td>—</td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="color:#777;font-size:11px;margin-top:12px">
+    Initial showcase rankings. Official player rankings will be added later.
+  </p>
+</section>
+
+<section class="content" id="battles">
+  <div class="section-heading">
+    <h2>BATTLE CENTER</h2>
+    <span>04 / COMPETITION</span>
+  </div>
+
+  <div class="panel">
+    <div class="icon">⚔</div>
+    <h3>THE NEXT CHALLENGE</h3>
+    <p>Our next competition awaits. Stay ready and represent Zero Remorse.</p>
+  </div>
+</section>
+
+<section class="content" id="news">
+  <div class="section-heading">
+    <h2>ORGANIZATION NEWS</h2>
+    <span>05 / LATEST UPDATES</span>
+  </div>
+
+  <div class="panel">
+    <div class="player-tag">OFFICIAL ANNOUNCEMENT</div>
+    <h3 style="margin-top:12px">ZERO REMORSE HQ IS OPEN</h3>
+    <p>The official headquarters is being built. New features, player rankings and competitions are on the way.</p>
   </div>
 </section>
 
 <footer>
-  ZERO REMORSE HQ © 2026 | BUILT FOR COMPETITION
+  <strong>ZERO REMORSE</strong><br>
+  OFFICIAL CHESS HEADQUARTERS<br>
+  ONE TEAM. ONE MISSION. ZERO REMORSE.<br><br>
+  © 2026 ZERO REMORSE
 </footer>
 
 </body>

@@ -342,22 +342,28 @@ footer strong { color: var(--bright); }
     <a class="button" href="https://lichess.org/team/zero-remorse">JOIN OUR TEAM</a>
     <a class="button secondary" href="#team">EXPLORE HQ</a>
   </div>
-</div>
+
+
 
 <div class="stats">
   <div class="stat">
-    <strong>∞</strong>
-    <small>AMBITION</small>
+    <strong id="teamMembers">—</strong>
+    <small>TEAM MEMBERS</small>
   </div>
   <div class="stat">
-    <strong>1</strong>
-    <small>TEAM</small>
+    <strong id="topRapid">—</strong>
+    <small>TOP RAPID</small>
   </div>
   <div class="stat">
-    <strong>100%</strong>
-    <small>DEDICATION</small>
+    <strong id="topBlitz">—</strong>
+    <small>TOP BLITZ</small>
+  </div>
+  <div class="stat">
+    <strong id="averageRating">—</strong>
+   <small>AVG RAPID</small>
   </div>
 </div>
+
 
 <section class="content" id="team">
   <div class="section-heading">
@@ -533,7 +539,7 @@ async function loadRankings() {
         await new Promise(resolve => setTimeout(resolve, 1000));
       }
     }
-
+updateTeamStats();
     showRanking("rapid");
 
   } catch (error) {
@@ -541,6 +547,30 @@ async function loadRankings() {
       <tr><td colspan="3">COULD NOT LOAD TEAM. TRY AGAIN.</td></tr>
     `;
   }
+}
+
+function updateTeamStats() {
+  const rapidRatings = lichessPlayers
+    .map(player => player.rapid)
+    .filter(rating => typeof rating === "number");
+
+  const blitzRatings = lichessPlayers
+    .map(player => player.blitz)
+    .filter(rating => typeof rating === "number");
+
+  document.getElementById("teamMembers").textContent =
+    lichessPlayers.length;
+
+  document.getElementById("topRapid").textContent =
+    rapidRatings.length ? Math.max(...rapidRatings) : "—";
+
+  document.getElementById("topBlitz").textContent =
+    blitzRatings.length ? Math.max(...blitzRatings) : "—";
+
+  document.getElementById("averageRating").textContent =
+    rapidRatings.length
+      ? Math.round(rapidRatings.reduce((a, b) => a + b, 0) / rapidRatings.length)
+      : "—";
 }
 
 function showRanking(type) {

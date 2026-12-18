@@ -275,7 +275,7 @@ async function loadRoster() {
      `https://lichess.org/api/team/${teamId}/users?full=true`
     );
 
-    if (!response.ok) throw new Error("Could not load roster");
+   if (!response.ok) throw new Error("Lichess error: " + response.status);
 
    const textData = await response.text();
 const players = textData.trim().split("\n").map(line => JSON.parse(line));

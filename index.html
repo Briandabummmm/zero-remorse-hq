@@ -5,7 +5,27 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ZERO REMORSE | Official HQ</title>
+.portal-button {
+  position: relative;
+  display: inline-block;
+  padding: 12px 22px;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  letter-spacing: 2px;
+  border: 1px solid #ff2020;
+  border-radius: 6px;
+  background: linear-gradient(120deg, #250000, #a00016, #250000);
+  background-size: 200% 200%;
+  animation: portalSwirl 3s ease infinite;
+  box-shadow: 0 0 12px rgba(255, 0, 0, .5);
+}
 
+@keyframes portalSwirl {
+  0% { background-position: 0% 50%; box-shadow: 0 0 10px #a00016; }
+  50% { background-position: 100% 50%; box-shadow: 0 0 25px #ff2020; }
+  100% { background-position: 0% 50%; box-shadow: 0 0 10px #a00016; }
+}
 <style>
 * {
   margin: 0;
@@ -324,11 +344,13 @@ footer strong { color: var(--bright); }
 }
 </style>
 </head>
-
-<body>
+  <body>
 
 <header>
   <div class="logo">ZERO <span>REMORSE</span></div>
+
+  <a href="portal.html" class="portal-button">✦ PORTAL</a>
+
   <nav>
     <a href="#home">HOME</a>
     <a href="#team">TEAM</a>
@@ -337,7 +359,6 @@ footer strong { color: var(--bright); }
     <a href="#news">NEWS</a>
   </nav>
 </header>
-
 <div class="hero" id="home">
   <div class="hero-content">
     <div class="eyebrow">OFFICIAL CHESS ORGANIZATION</div>

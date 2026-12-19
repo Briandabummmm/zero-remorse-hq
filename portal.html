@@ -185,6 +185,38 @@ footer {
     grid-template-columns: 1fr;
   }
 }
+  
+.admin-button {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+  background: linear-gradient(145deg, #160608, #080808);
+  border: 1px solid #64121b;
+  border-radius: 8px;
+  color: white;
+  text-decoration: none;
+  transition: .3s ease;
+}
+
+.admin-button strong {
+  color: #ff303f;
+  letter-spacing: 1px;
+  font-size: 14px;
+}
+
+.admin-button small {
+  color: #999;
+  font-size: 12px;
+}
+
+.admin-button:hover {
+  border-color: #ff303f;
+  background: #25090d;
+  box-shadow: 0 0 20px rgba(255, 32, 48, .35);
+  transform: translateY(-4px);
+}
+
 </style>
 </head>
 
@@ -299,6 +331,71 @@ footer {
     ">
       THE ONE BEHIND THE ORGANIZATION.
     </div>
+    
+  <div style="margin-top:45px;">
+    <h2 class="section-title">ADMIN <span>CONTROL</span></h2>
+    <p class="subtitle">ZERO REMORSE // OWNER ACCESS</p>
+
+    <div class="portal-card" style="
+      border:1px solid #a31525;
+      box-shadow:0 0 25px rgba(255,0,0,.2);
+      padding:30px;
+    ">
+      <div style="color:#ff303f;font-size:12px;letter-spacing:3px;">
+        SYSTEM ADMINISTRATOR
+      </div>
+
+      <h2 style="margin:12px 0 5px;">OWNER DASHBOARD</h2>
+      <p style="color:#aaa;">Organization management center.</p>
+
+      <div class="player-ratings" style="margin-top:22px;">
+        <span>ACCESS: OWNER</span>
+        <span>STATUS: ACTIVE</span>
+      </div>
+
+      <h3 style="color:#ff303f;margin-top:30px;">CONTROL CENTER</h3>
+
+      <div style="
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+        gap:15px;
+        margin-top:18px;
+      ">
+        <a href="https://lichess.org/team/zero-remorse"
+           target="_blank" rel="noopener" class="admin-button">
+          <strong>♟ MANAGE MEMBERS</strong>
+          <small>Team management</small>
+        </a>
+
+        <a href="#news" class="admin-button">
+          <strong>✎ ANNOUNCEMENTS</strong>
+          <small>Website news section</small>
+        </a>
+
+        <a href="#battles" class="admin-button">
+          <strong>⚔ MANAGE BATTLES</strong>
+          <small>Battle center</small>
+        </a>
+
+        <a href="index.html" class="admin-button">
+          <strong>⌘ WEBSITE HQ</strong>
+          <small>Main website</small>
+        </a>
+      </div>
+
+      <div style="
+        margin-top:25px;
+        padding-top:18px;
+        border-top:1px solid #64121b;
+        color:#ff303f;
+        font-size:11px;
+        letter-spacing:2px;
+      ">
+        ZERO REMORSE // ADMINISTRATION DIVISION
+      </div>
+    </div>
+  </div>
+
   </div>
 </div>
 

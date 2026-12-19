@@ -333,7 +333,36 @@ footer {
     </div>
     
   <div style="margin-top:45px;">
-    <h2 class="section-title">ADMIN <span>CONTROL</span></h2>
+    
+<div id="adminLogin" class="portal-card" style="
+  max-width:500px;
+  margin:35px auto;
+  padding:30px;
+  border:1px solid #a31525;
+  text-align:center;
+">
+  <h2 style="color:#ff303f;">OWNER LOGIN</h2>
+  <p style="color:#aaa;">Authorized access only.</p>
+
+  <input id="adminEmail" type="email"
+    placeholder="Owner email"
+    style="display:block;width:100%;padding:13px;margin:15px 0;
+    background:#111;color:white;border:1px solid #64121b;">
+
+  <input id="adminPassword" type="password"
+    placeholder="Password"
+    style="display:block;width:100%;padding:13px;margin:15px 0;
+    background:#111;color:white;border:1px solid #64121b;">
+
+  <button id="adminLoginButton" type="button">
+    SIGN IN
+  </button>
+
+  <p id="adminMessage" style="color:#ff303f;"></p>
+</div>
+
+    <div id="adminPanel" style="display:none;">
+  <h2 class="section-title">ADMIN <span>CONTROL</span></h2>
     <p class="subtitle">ZERO REMORSE // OWNER ACCESS</p>
 
     <div class="portal-card" style="
@@ -405,6 +434,40 @@ footer {
 <footer>
   ZERO REMORSE © 2026 | OFFICIAL ORGANIZATION PORTAL
 </footer>
+  
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "PASTE_YOUR_PROJECT_URL_HERE";
+const SUPABASE_KEY = "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
+
+const supabaseClient = supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+
+document.getElementById("adminLoginButton").addEventListener("click", async () => {
+  const email = document.getElementById("adminEmail").value;
+  const password = document.getElementById("adminPassword").value;
+  const message = document.getElementById("adminMessage");
+
+  message.textContent = "Signing in...";
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    message.textContent = "Login failed. Check your details.";
+    return;
+  }
+
+  message.textContent = "Access granted.";
+});
+  </script>
+
 <script>
 const teamId = "zero-remorse";
 

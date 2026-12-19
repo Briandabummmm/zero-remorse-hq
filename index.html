@@ -9,19 +9,35 @@
   position: relative;
   display: inline-block;
   padding: 12px 22px;
-  color: white;
+  color: white !important;
   text-decoration: none;
   font-weight: bold;
   letter-spacing: 2px;
-  border: 1px solid #ff2020;
-  border-radius: 6px;
-  background: linear-gradient(120deg, #250000, #a00016, #250000);
+  border: 2px solid #ff2020;
+  border-radius: 8px;
+  background: radial-gradient(circle, #ff2020, #650000, #120000);
   background-size: 200% 200%;
-  animation: portalSwirl 3s ease infinite;
-  box-shadow: 0 0 12px rgba(255, 0, 0, .5);
+  animation: portalSwirl 2.5s linear infinite;
+  box-shadow: 0 0 12px #ff2020;
+  overflow: hidden;
 }
 
 @keyframes portalSwirl {
+  0% {
+    background-position: 0% 50%;
+    box-shadow: 0 0 10px #ff2020, 0 0 20px #a00000;
+    transform: rotate(0deg);
+  }
+  50% {
+    background-position: 100% 50%;
+    box-shadow: 0 0 25px #ff2020, 0 0 45px #a00000;
+  }
+  100% {
+    background-position: 0% 50%;
+    box-shadow: 0 0 10px #ff2020, 0 0 20px #a00000;
+    transform: rotate(0deg);
+  }
+}
   0% { background-position: 0% 50%; box-shadow: 0 0 10px #a00016; }
   50% { background-position: 100% 50%; box-shadow: 0 0 25px #ff2020; }
   100% { background-position: 0% 50%; box-shadow: 0 0 10px #a00016; }
@@ -349,7 +365,6 @@ footer strong { color: var(--bright); }
 <header>
   <div class="logo">ZERO <span>REMORSE</span></div>
 
-  <a href="portal.html" class="portal-button">✦ PORTAL</a>
 
   <nav>
     <a href="#home">HOME</a>
@@ -365,7 +380,8 @@ footer strong { color: var(--bright); }
     <h1>ZERO <span>REMORSE</span></h1>
     <p>ONE TEAM. ONE MISSION. ZERO REMORSE.</p>
     <a class="button" href="https://lichess.org/team/zero-remorse">JOIN OUR TEAM</a>
-    <a class="button secondary" href="#team">EXPLORE HQ</a>
+    <a class="button secondary" href="#team">EXPLORE HQ</a> 
+    <a class="button portal-button" href="portal.html">✦ PORTAL</a>
    </div>
 </div>
 

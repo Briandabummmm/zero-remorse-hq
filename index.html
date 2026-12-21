@@ -591,6 +591,42 @@ a, button {
   max-width: 1100px;
   margin-left: 5%;
 }
+  /* ZERO REMORSE GLITCH EFFECT */
+.hero h1 {
+  animation: zeroRemorseGlitch 5s infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes zeroRemorseGlitch {
+  0%, 88%, 90%, 94%, 100% {
+    transform: translate(0);
+    opacity: 1;
+    text-shadow: 0 0 25px rgba(237,35,69,.25);
+  }
+
+  89% {
+    transform: translate(-3px, 1px) skewX(-3deg);
+    opacity: .85;
+    text-shadow: 4px 0 #ed2345, -3px 0 white;
+  }
+
+  90.5% {
+    transform: translate(3px, -1px) skewX(2deg);
+    opacity: .95;
+    text-shadow: -4px 0 #ed2345, 3px 0 white;
+  }
+
+  92% {
+    transform: translate(-2px, 0);
+    opacity: .7;
+    text-shadow: 2px 0 #ff2020;
+  }
+
+  93% {
+    transform: translate(2px, 0);
+    opacity: 1;
+  }
+}
 </style>
 </head>
   <body>
